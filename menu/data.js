@@ -58,7 +58,7 @@ var CATS=[
   ['A01','Ayam Bakakak','Ayam kampung utuh berbumbu kuning rempah, pilih bakar atau goreng · untuk 2–4 orang','125','',''],
   ['A02','Ayam Goreng Lengkuas','Ayam diungkep bumbu kuning berempah, taburan lengkuas goreng','35','',''],
   ['A03','Ayam Kremes','Ayam diungkep bumbu kuning berempah, digoreng dengan kremesan renyah','35','',A],
-  ['A04','Ayam Tangkap Aceh','Ayam pejantan berbumbu rempah, digoreng bersama daun pandan, daun jeruk, daun kunyit & cabai','35','',P],
+  ['A04','Ayam Tangkap Aceh','Ayam pejantan berbumbu rempah, digoreng bersama daun pandan, daun jeruk, daun kunyit & cabai','35','',''],
   ['A05','Ayam Goreng Serundeng','Ayam diungkep bumbu kuning berempah, taburan serundeng kelapa','35','',''],
   ['A06','Ayam Rica','Ayam diungkep bumbu kuning, disiram sambal rica pedas khas Manado','35','','']],
   story:['Pabetot bakakak','Di pernikahan adat Sunda, kedua mempelai saling menarik ayam bakakak. Siapa yang mendapat bagian lebih besar, konon dialah yang akan lebih banyak rezekinya.']},
