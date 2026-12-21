@@ -86,6 +86,10 @@ main{padding-bottom:45vh}
 .cats a.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--gold)}
 @media(min-width:700px){.lay{grid-template-columns:150px minmax(0,1fr)}.cats a{font-size:14px;padding-left:16px}}
 .sec{padding-top:14px}
+.sec+.sec{margin-top:22px;padding-top:22px;border-top:1px solid #c9a24a99;position:relative}
+.sec+.sec::before{content:"";position:absolute;top:-5px;left:50%;width:9px;height:9px;margin-left:-5px;background:var(--bg);border:1px solid var(--gold);transform:rotate(45deg)}
+.it .ln{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--goldtxt);font-size:14px;margin-top:2px}
+.it:last-child{border-bottom:0}
 .hero{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:2/1;background:var(--deep)}
 .hero img{width:100%;height:100%;object-fit:cover;display:block}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#071a12e6)}
@@ -164,9 +168,8 @@ const price=(p,v)=>`<div class="pr">${esc(p)}K${v?`<small>${esc(v)}</small>`:''}
 const $=id=>document.getElementById(id);
 $('menu').innerHTML=CATS.map(c=>`<section class="sec" id="${c.id}" data-cat>
  <div class="hero"><img src="img/${c.img}.jpg" alt="Foto ${esc(c.t)}" loading="${c.id==='signature'?'eager':'lazy'}"><div><small>${esc(c.e)}</small><h2>${esc(c.t)}</h2></div></div>
- ${c.sig?`<div class="sig">${c.items.map(([k,n,d,p,al,f,line])=>`<article class="c" data-i data-f="${f}" data-al="${algOf(al).join(',')}" data-txt="${esc((k+' '+n+' '+d).toLowerCase())}"><span class="code">${k}</span><h3>${esc(n)}</h3><div class="tags">${tags(f.replace('s',''))}</div><p>${esc(d)}</p><i>${esc(line)}</i><div class="pr">${p}K</div></article>`).join('')}</div>`:''}
  ${c.feat?`<div class="feat">${c.feat.map(([im,n,d])=>`<figure><img src="img/${im}.jpg" alt="${esc(n)}" loading="lazy"><figcaption><b>${esc(n)}</b><br>${esc(d)}</figcaption></figure>`).join('')}</div>`:''}
- ${c.sig?'':`<ul class="list">${c.items.map(([k,n,d,p,al,f,,v])=>`<li class="it" data-i data-f="${f}" data-al="${algOf(al).join(',')}" data-txt="${esc((k+' '+n+' '+d).toLowerCase())}"><h3><span class="code">${k}</span>${esc(n)}${tags(f)}</h3>${price(p,v)}<p>${esc(d)}</p>${al?`<div class="al">Alergen: <span>${esc(al)}</span></div>`:''}</li>`).join('')}</ul>`}
+ ${`<ul class="list">${c.items.map(([k,n,d,p,al,f,ln,v])=>`<li class="it" data-i data-f="${f}" data-al="${algOf(al).join(',')}" data-txt="${esc((k+' '+n+' '+d).toLowerCase())}"><h3><span class="code">${k}</span>${esc(n)}${tags(c.sig?f.replace('s',''):f)}</h3>${price(p,v)}<p>${esc(d)}</p>${ln?`<p class="ln">${esc(ln)}</p>`:''}${al?`<div class="al">Alergen: <span>${esc(al)}</span></div>`:''}</li>`).join('')}</ul>`}
  ${c.story?`<div class="story"><b>${esc(c.story[0])}</b>${esc(c.story[1])}</div>`:''}
 </section>`).join('');
 
